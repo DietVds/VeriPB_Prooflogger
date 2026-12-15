@@ -239,10 +239,14 @@ void ProofloggerOpt<ObjLit, ObjCoeff, ObjConst>::write_objective_update(){
     *proof << "obju new";
     for (size_t i = 0; i < objective.size(); i++)
         write_weighted_literal(objective.literal(i), objective.coefficient(i));
-    if(objective.constant() != 0)
+    // The constant is part of the OPB expression's grammar, not optional
+    // decoration: "obju new ;" (with nothing between "new" and ";", or
+    // just a bare space) is a syntax error, since the parser expects at
+    // least one number token. Writing it unconditionally when there are
+    // no terms covers the previously-broken size==0 && constant==0 case
+    // (a completely empty objective) by writing an explicit "0".
+    if(objective.constant() != 0 || objective.size() == 0)
         write_number(objective.constant(), proof);
-    if(objective.size() == 0 && objective.constant() == 0)
-        *proof << ' ';
     *proof << ";\n";
 }
 
