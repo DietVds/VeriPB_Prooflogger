@@ -279,8 +279,10 @@ void ProofloggerOpt<ObjLit, ObjCoeff, ObjConst>::write_objective_update_diff_for
     *proof << "obju diff -";
     write_number(weight, proof, false);
     _varMgr->write_literal(literal_to_remove, proof, true);
-    if(constant_for_lit > 0) 
+    if(constant_for_lit > 0){
         write_number(constant_for_lit, proof, true);
+        objective.add_constant(constant_for_lit);
+    }
     *proof << ";\n";
 
     if(write_update_model_improving_constraint && get_model_improving_constraint() != 0){
