@@ -402,10 +402,14 @@ TConst VeriPB::LinTermBoolVars<TLit, TCoeff, TConst>::min_val() const {
 template <typename TLit, typename TCoeff, typename TConst>
 void VeriPB::LinTermBoolVars<TLit, TCoeff, TConst>::add_constant(const TConst& constant){
     _constant += constant;
+    _min_val += constant;
+    _max_val += constant;
 }
 template <typename TLit, typename TCoeff, typename TConst>
 void VeriPB::LinTermBoolVars<TLit, TCoeff, TConst>::subtract_constant(const TConst& constant){
     _constant -= constant;
+    _min_val -= constant;
+    _max_val -= constant;
 }
 template <typename TLit, typename TCoeff, typename TConst>
 void VeriPB::LinTermBoolVars<TLit, TCoeff, TConst>::clear(const bool all_coeff_one, const TConst& new_const){
