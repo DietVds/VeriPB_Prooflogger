@@ -92,7 +92,7 @@ void ProofloggerOpt<ObjLit, ObjCoeff, ObjConst>::check_model_improving_constrain
     VeriPB::Constraint<ObjLit, ObjCoeff, ObjConst> mic(&objective, _best_objective_value-1, Comparison::LEQ);
     
     if(cxnid == undefcxn)
-        check_constraint_exists(mic);
+        equals_rule(mic, _model_improvement_constraint);
     else 
         equals_rule(mic, cxnid);
 }
