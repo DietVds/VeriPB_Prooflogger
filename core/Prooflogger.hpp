@@ -1140,9 +1140,15 @@ void Prooflogger::move_to_coreset_by_id(const constraintid& cxn_id, bool overrul
 
 template <class TConstraint>
 void Prooflogger::move_to_coreset(const TConstraint& cxn, bool overrule_keeporiginalformula){
-    *proof << "core id ";
-    write_constraint(cxn);
-    *proof << ";\n";
+    if(_keep_original_formula && !overrule_keeporiginalformula)
+        return;
+
+    // A labelled equality check resolves the existing ID without adding a
+    // constraint. VeriPB 3.0 allows the same label to be rebound on each call.
+    constexpr const char* label = "@veripb_move_to_coreset";
+    *proof << label << " ";
+    check_constraint_exists(cxn);
+    *proof << "core id " << label << ";\n";
 }
 
 template <class TVar>
